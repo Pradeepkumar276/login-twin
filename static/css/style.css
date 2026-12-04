@@ -638,7 +638,7 @@ textarea.form-control { min-height: 100px; font-family: var(--font-mono); }
 }
 
 .dashboard-process-panel { padding: 16px 18px; }
-.home-security-photo { display: block; width: 100%; aspect-ratio: 16 / 7; margin-bottom: 14px; padding: 8px; border: 1px solid #c8dcfb; border-radius: 9px; background-color: #eff5ff; background-image: linear-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 99, 235, 0.08) 1px, transparent 1px), radial-gradient(circle at 50% 50%, rgba(0, 163, 255, 0.12), transparent 70%); background-size: 24px 24px, 24px 24px, auto; object-fit: contain; }
+.home-security-photo { display: block; width: 100%; aspect-ratio: 5 / 1; margin-bottom: 14px; padding: 8px; border: 1px solid #c8dcfb; border-radius: 9px; background: var(--deep-navy); object-fit: contain; }
 .dashboard-process { list-style: none; text-align: left; }
 .dashboard-process li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
 .dashboard-process li:last-child { border-bottom: 0; }
