@@ -29,7 +29,7 @@
     </div>
 
     <div class="dashboard-process-panel" style="flex: 1; min-width: 290px; max-width: 440px;">
-      <img class="home-security-photo" src="{{ url_for('static', filename='images/siem-pipeline.svg') }}" alt="Diagram of the security event ingestion, normalization, detection, correlation, and audit pipeline">
+      <img class="home-security-photo" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=960&amp;q=85" alt="Close-up of a glowing circuit board representing cybersecurity technology">
       <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent-sky); margin-bottom: 8px; font-weight: 700;">
         How activity is reviewed
       </div>
@@ -233,7 +233,7 @@
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const chartTextColor = getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim();
-  const chartGridColor = 'rgba(20, 43, 77, 0.1)';
+  const chartGridColor = 'rgba(23, 49, 60, 0.1)';
   const alertBody = document.getElementById('recentAlertsBody');
   const syncStatus = document.getElementById('dashboardSyncStatus');
 
@@ -251,7 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
         labels: typeLabels,
         datasets: [{
           data: typeCounts,
-          backgroundColor: ['#2563eb', '#00a3ff', '#142b4d', '#16a34a', '#4f5f9a', '#f59e0b'],
+          backgroundColor: ['#0284c7', '#6366f1', '#f59e0b', '#10b981', '#a855f7', '#ec4899'],
           borderColor: '#ffffff',
           borderWidth: 2
         }]
@@ -274,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
         datasets: [{
           label: 'Events Count',
           data: outcomeCounts,
-          backgroundColor: outcomeLabels.map(l => l === 'success' ? '#16a34a' : (l === 'failure' ? '#dc2626' : (l === 'denied' ? '#f59e0b' : '#00a3ff'))),
+          backgroundColor: outcomeLabels.map(l => l === 'success' ? '#10b981' : (l === 'failure' ? '#ef4444' : (l === 'denied' ? '#f59e0b' : '#38bdf8'))),
           borderRadius: 6
         }]
       },
@@ -376,7 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const outcomes = stats.events_by_outcome;
         window.eventsOutcomeChart.data.labels = outcomes.map(item => item.outcome);
         window.eventsOutcomeChart.data.datasets[0].data = outcomes.map(item => item.cnt);
-        window.eventsOutcomeChart.data.datasets[0].backgroundColor = outcomes.map(item => item.outcome === 'success' ? '#16a34a' : (item.outcome === 'failure' ? '#dc2626' : (item.outcome === 'denied' ? '#f59e0b' : '#00a3ff')));
+        window.eventsOutcomeChart.data.datasets[0].backgroundColor = outcomes.map(item => item.outcome === 'success' ? '#10b981' : (item.outcome === 'failure' ? '#ef4444' : (item.outcome === 'denied' ? '#f59e0b' : '#38bdf8')));
         window.eventsOutcomeChart.update('none');
       }
       syncStatus.textContent = 'Live updates on';
