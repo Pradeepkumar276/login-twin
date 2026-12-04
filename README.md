@@ -1,7 +1,9 @@
 # LOGIN TWIN
 ### Advanced Cybersecurity Awareness, Threat Detection and Mini-SIEM Platform
 **Department of Information Technology • Three-Member B.Tech Project Team**  
-**Technology Stack:** Python 3 • Flask • SQLite • HTML5 • CSS3 (Dark SOC UI) • JavaScript
+**Technology Stack:** Python 3 • Flask • SQLite • HTML5 • CSS3 (Light Cyber Grid SOC UI) • JavaScript
+
+The interface uses a light blue cyber-grid system with subtle network artwork, reusable SOC components, responsive layouts, and reduced-motion support. Backgrounds are CSS-generated or use local SVGs; no new frontend dependencies are required.
 
 ---
 
@@ -97,8 +99,8 @@ login_twin/
 │   ├── soc_routes.py              # Security Events stream & Ingestion routes
 │   ├── alert_routes.py            # Alert triage & escalation routes
 │   └── incident_routes.py         # Incidents, Correlation & Audit routes
-├── templates/                     # Dark SOC-style Cyberpunk UI templates
-├── static/                        # CSS stylesheets & JavaScript helpers
+├── templates/                     # Responsive cybersecurity and SOC pages
+├── static/                        # Cyber Grid CSS, local SVGs & JavaScript helpers
 ├── sample_logs/                   # Realistic sample datasets
 └── tests/                         # Comprehensive unit & integration tests
 ```
