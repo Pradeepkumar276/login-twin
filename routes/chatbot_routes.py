@@ -1,5 +1,10 @@
 from flask import Blueprint, render_template, request, jsonify
-from modules.chatbot.explainer import answer_query
+from database.repositories import get_dashboard_metrics, get_security_entity_context
+from modules.chatbot.explainer import (
+    answer_query,
+    extract_security_entity,
+    is_live_status_query,
+)
 
 chatbot_bp = Blueprint("chatbot", __name__)
 
@@ -14,5 +19,16 @@ def api_chatbot_ask():
     if not query:
         query = request.form.get("query", "").strip()
 
-    response = answer_query(query)
+    entity = extract_security_entity(query)
+    entity_context = get_security_entity_context(*entity) if entity else None
+    live_metrics = (
+        get_dashboard_metrics()
+        if entity is None and is_live_status_query(query)
+        else None
+    )
+    response = answer_query(
+        query,
+        live_metrics=live_metrics,
+        entity_context=entity_context,
+    )
     return jsonify(response)

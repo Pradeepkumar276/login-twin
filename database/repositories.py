@@ -238,6 +238,74 @@ def get_event_by_id(event_id):
     finally:
         conn.close()
 
+def get_security_entity_context(entity_type, entity_value):
+    conn = get_db_connection()
+    try:
+        cur = conn.cursor()
+
+        if entity_type in ("ip", "account"):
+            field = "source_ip" if entity_type == "ip" else "account_id"
+            cur.execute(
+                f"SELECT COUNT(*) AS event_count, MIN(event_time) AS first_seen, MAX(event_time) AS last_seen "
+                f"FROM security_events WHERE {field} = ?",
+                (entity_value,)
+            )
+            summary = dict(cur.fetchone())
+            cur.execute(
+                f"""SELECT event_type, outcome, COUNT(*) AS count
+                    FROM security_events WHERE {field} = ?
+                    GROUP BY event_type, outcome ORDER BY count DESC""",
+                (entity_value,)
+            )
+            summary["event_breakdown"] = [dict(row) for row in cur.fetchall()]
+            cur.execute(
+                f"""SELECT id, event_time, event_type, outcome, source, severity_hint
+                    FROM security_events WHERE {field} = ?
+                    ORDER BY event_time DESC, id DESC LIMIT 5""",
+                (entity_value,)
+            )
+            summary["recent_events"] = [dict(row) for row in cur.fetchall()]
+            cur.execute(
+                f"""SELECT DISTINCT r.rule_code, r.name AS rule_name, a.severity, a.status
+                    FROM alerts a
+                    JOIN detection_rules r ON a.rule_id = r.id
+                    JOIN alert_events ae ON ae.alert_id = a.id
+                    JOIN security_events e ON e.id = ae.event_id
+                    WHERE e.{field} = ?
+                    ORDER BY a.last_seen DESC LIMIT 5""",
+                (entity_value,)
+            )
+            summary["related_alerts"] = [dict(row) for row in cur.fetchall()]
+            return summary
+
+        if entity_type == "domain":
+            cur.execute(
+                """SELECT COUNT(*) AS scan_count
+                   FROM url_scans WHERE normalized_host = ?""",
+                (entity_value,)
+            )
+            summary = dict(cur.fetchone())
+            cur.execute(
+                """SELECT id, normalized_host, score, risk_level, scanned_at
+                   FROM url_scans WHERE normalized_host = ?
+                   ORDER BY scanned_at DESC, id DESC LIMIT 5""",
+                (entity_value,)
+            )
+            scans = [dict(row) for row in cur.fetchall()]
+            for scan in scans:
+                cur.execute(
+                    """SELECT rule_id, title, explanation, points
+                       FROM url_findings WHERE scan_id = ? ORDER BY points DESC""",
+                    (scan["id"],)
+                )
+                scan["findings"] = [dict(row) for row in cur.fetchall()]
+            summary["recent_scans"] = scans
+            return summary
+
+        raise ValueError(f"Unsupported security entity type: {entity_type}")
+    finally:
+        conn.close()
+
 # ==================== DETECTION RULES & ALERTS ====================
 
 def get_detection_rules():

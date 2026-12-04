@@ -23,6 +23,8 @@ flowchart LR
 2. **Phishing Awareness and Simulation Lab (FR-04 to FR-05):** Controlled interactive educational environment using reserved RFC domains (`.example.invalid`). Trains users to spot lures, inspect headers, and choose safe actions. **Privacy & Safety Boundary:** Never accepts, collects, or stores passwords.
 3. **Mini-SIEM Security Operations Center (FR-06 to FR-13):** Ingestion and canonical normalization of security event streams into UTC ISO-8601, sliding-window detection rules (DET-001 through DET-005), multi-alert event correlation engine, incident case management lifecycle, and a tamper-evident SHA-256 audit hash chain.
 
+The interactive SOC Copilot explains platform features and a broad offline cybersecurity glossary spanning identity, network, application, cloud, threat, vulnerability, and incident-response topics. It can investigate queried IP addresses, account identifiers, and domains against stored security events and URL scans, and answer live-status questions with current dashboard counts and recent alerts. Its local reference is not exhaustive and it does not perform external reputation or network lookups; its summaries are not a complete view of the network.
+
 ---
 
 ## 2. Detection Rules Matrix
