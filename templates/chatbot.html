@@ -4,11 +4,11 @@
 {% block page_title %}🔐 Cybersecurity Assistant & SOC Copilot{% endblock %}
 
 {% block content %}
-<div style="display: grid; grid-template-columns: 320px 1fr; gap: 24px;">
+<div class="cyber-chat-layout" style="display: grid; grid-template-columns: 320px 1fr; gap: 24px;">
   <!-- Left Side: Topic Navigator & Quick Questions -->
   <div>
     <!-- Bot Profile Card -->
-    <div class="card" style="margin-bottom: 20px; text-align: center; padding: 24px 20px;">
+    <div class="card chatbot-profile-card" style="margin-bottom: 20px; text-align: center; padding: 24px 20px;">
       <div style="width: 72px; height: 72px; margin: 0 auto 12px; background: rgba(56, 189, 248, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--accent-cyan);">
         <img src="{{ url_for('static', filename='images/robot-assistant.svg') }}" alt="Bot" style="width: 44px; height: 44px;">
       </div>
@@ -20,7 +20,7 @@
     </div>
 
     <!-- Quick Question Buttons -->
-    <div class="card">
+    <div class="card chatbot-topics-card">
       <div class="metric-title" style="margin-bottom: 12px;">
         <span>Preset Topic Guide</span>
         <span>Quick Ask</span>
@@ -65,7 +65,7 @@
 
   <!-- Right Side: Interactive Chat Window -->
   <div>
-    <div class="card" style="height: calc(100vh - 170px); display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+    <div class="card chatbot-window" style="height: calc(100vh - 170px); display: flex; flex-direction: column; padding: 0; overflow: hidden;">
       <!-- Chat Header -->
       <div style="padding: 16px 24px; border-bottom: 1px solid var(--border-color); background: #080d19; display: flex; justify-content: space-between; align-items: center;">
         <div style="display: flex; align-items: center; gap: 12px;">
@@ -76,7 +76,7 @@
       </div>
 
       <!-- Messages Body -->
-      <div id="chatMessages" style="flex: 1; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px;">
+      <div id="chatMessages" class="chatbot-messages" style="flex: 1; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px;">
         <!-- Welcome Message -->
         <div class="chat-bubble bot">
           <div style="font-size: 0.72rem; color: var(--accent-cyan); font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">
@@ -220,6 +220,32 @@ function formatMarkdown(text) {
 </script>
 
 <style>
+.chatbot-profile-card {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.94)),
+    url("{{ url_for('static', filename='images/shield-core.svg') }}");
+  background-repeat: no-repeat;
+  background-position: center, right 12px bottom 10px;
+  background-size: auto, 104px;
+}
+.chatbot-topics-card {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.91), rgba(255, 255, 255, 0.96)),
+    url("{{ url_for('static', filename='images/siem-pipeline.svg') }}");
+  background-repeat: no-repeat;
+  background-position: center, center 12px;
+  background-size: auto, 96% auto;
+}
+.chatbot-messages {
+  background-color: #f4f8f9;
+  background-image:
+    linear-gradient(rgba(244, 248, 249, 0.9), rgba(244, 248, 249, 0.94)),
+    url("{{ url_for('static', filename='images/correlation-mesh.svg') }}"),
+    url("{{ url_for('static', filename='images/shield-core.svg') }}");
+  background-repeat: no-repeat;
+  background-position: center, right 20px top 18px, left 20px bottom 18px;
+  background-size: auto, 144px, 112px;
+}
 .chat-bubble {
   max-width: 85%;
   padding: 14px 18px;
@@ -235,6 +261,12 @@ function formatMarkdown(text) {
   background: rgba(14, 165, 233, 0.15);
   border: 1px solid rgba(14, 165, 233, 0.4);
   align-self: flex-end;
+}
+@media (max-width: 720px) {
+  .chatbot-messages {
+    background-position: center, right 8px top 8px, left 8px bottom 8px;
+    background-size: auto, 100px, 76px;
+  }
 }
 </style>
 {% endblock %}
